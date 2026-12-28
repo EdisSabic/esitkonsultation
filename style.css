@@ -1363,6 +1363,7 @@ body {
 /* ============================================================
    LOCATION & CONTACT (kontakt.html)
    ============================================================ */
+
 .location {
   width: 100%;
   background: var(--bg-card);
@@ -1381,15 +1382,19 @@ body {
   border-radius: 4px;
   box-shadow: var(--glow);
 }
+
 .iframe-container iframe {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   filter: grayscale(20%) brightness(0.8) hue-rotate(180deg);
 }
-@media (max-width: 768px) {
-  .iframe-container { padding-bottom: 56.25%; }
-}
+
+/* ============================================================
+   CONTACT INFORMATION
+   ============================================================ */
 
 .contact-us {
   padding: 80px 40px;
@@ -1406,49 +1411,117 @@ body {
   letter-spacing: 2px;
 }
 
-.row { max-width: 600px; margin: 0 auto; }
+/* Main container */
 
-.contact-col { max-width: 400px; margin: auto; }
+.contact-info-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
 
-.contact-col div {
-  display: flex;
-  flex-direction: column;
+/* Two-column layout */
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Contact cards */
+
+.contact-info-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 1.5rem;
   border-radius: 4px;
-  margin-bottom: 16px;
-  transition: all 0.3s;
+  padding: 30px;
+
   position: relative;
   overflow: hidden;
+
+  transition: all 0.3s ease;
 }
-.contact-col div::before {
-  content: '';
+
+/* Cyan accent */
+
+.contact-info-card::before {
+  content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
+  left: 0;
+  top: 0;
+  bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent), var(--accent2));
+
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    var(--accent2)
+  );
 }
-.contact-col div:hover {
+
+/* Hover effect */
+
+.contact-info-card:hover {
   border-color: rgba(0,212,255,0.3);
   box-shadow: var(--glow);
 }
 
-.contact-col div h5 {
+/* Card headings */
+
+.contact-info-card h5 {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: #fff;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  margin-bottom: 8px;
+
+  margin-bottom: 15px;
+
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.contact-col div h5 i { color: var(--accent); }
-.contact-col div p { font-size: 14px; color: var(--text-muted); margin: 2px 0; }
 
+/* Icons */
+
+.contact-info-card h5 i {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+/* Card text */
+
+.contact-info-card p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #b8cadb;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   RESPONSIVE - TABLET & MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+  .iframe-container {
+    padding-bottom: 56.25%;
+  }
+
+  .contact-us {
+    padding: 60px 20px;
+  }
+
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .contact-info-card {
+    padding: 25px 20px;
+  }
+
+}
 /* ============================================================
    CONTACT FORM - ES IT-KONSULTATION
    ============================================================ */
