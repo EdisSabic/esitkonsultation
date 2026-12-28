@@ -175,62 +175,141 @@ body {
 }
 
 /* ============================================================
-   SUB-HEADER (used on inner pages)
+   SUB HEADER - ANIMATED CIRCUIT BACKGROUND
    ============================================================ */
+
 .sub-header {
-  width: 100%;
-  min-height: 50vh;
-  background:
-    linear-gradient(rgba(2,4,8,0.8), rgba(2,4,8,0.9)),
-    url(images/background.png);
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
   position: relative;
+  width: 100%;
+  height: 50vh;
+  min-height: 300px;
+
+  background: var(--bg-deep);
   overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Animated circuit overlay for sub-header */
-.sub-header::before {
-  content: '';
+/* Animated circuit canvas */
+
+.sub-circuit-canvas {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-  animation: subgrid 25s linear infinite;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  z-index: 0;
   pointer-events: none;
 }
-@keyframes subgrid { to { background-position: 50px 50px; } }
+
+/* Radial glow */
+
+.sub-hero-glow {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 50% 50%,
+      rgba(0,212,255,0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 60% at 20% 80%,
+      rgba(79,89,255,0.06) 0%,
+      transparent 60%
+    );
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Scan line overlay */
 
 .sub-header::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(0,212,255,0.06) 0%, transparent 70%);
+
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+
+  z-index: 2;
   pointer-events: none;
 }
 
+/* Header text */
+
 .text-box-sub {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+
   text-align: center;
-  z-index: 2;
+  z-index: 3;
+
+  padding: 100px 20px 40px;
+
+  animation: subFadeIn 1.2s ease forwards;
 }
 
-.text-box-sub h1 { font-size: 40px; color: #fff; }
+/* Heading */
 
-.text-box-sub p {
+.text-box-sub p,
+.text-box-sub h1 {
   font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(22px, 4vw, 36px);
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 700;
+
   color: #fff;
-  text-align: center;
-  letter-spacing: 4px;
-  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 4px;
+
+  text-shadow: 0 0 25px rgba(0,212,255,0.2);
+}
+
+/* Entrance animation */
+
+@keyframes subFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+  .sub-header {
+    height: 50vh;
+    min-height: 260px;
+  }
+
+  .text-box-sub {
+    padding: 80px 20px 30px;
+  }
+
+  .text-box-sub p,
+  .text-box-sub h1 {
+    font-size: clamp(24px, 6vw, 34px);
+    letter-spacing: 3px;
+  }
 }
 
 /* ============================================================
