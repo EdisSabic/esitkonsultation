@@ -1450,6 +1450,208 @@ body {
 .contact-col div p { font-size: 14px; color: var(--text-muted); margin: 2px 0; }
 
 /* ============================================================
+   CONTACT FORM - ES IT-KONSULTATION
+   ============================================================ */
+
+.contact-form-section {
+  padding: 80px 20px 110px;
+  background: var(--bg-deep);
+}
+
+.contact-form-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 50px;
+
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cyan accent line */
+.contact-form-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent2)
+  );
+}
+
+/* Heading */
+.contact-form-container h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Intro */
+.contact-form-intro {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #b8cadb;
+
+  text-align: center;
+  max-width: 550px;
+  margin: 0 auto 40px;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Inputs */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 15px 18px;
+
+  background: var(--bg-deep);
+  border: 1px solid rgba(0,212,255,0.18);
+  border-radius: 4px;
+
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Placeholder */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #7890a8;
+}
+
+/* Focus */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+}
+
+/* Textarea */
+.form-group textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.7;
+}
+
+/* Select */
+.form-group select {
+  cursor: pointer;
+}
+
+/* Submit button */
+.contact-submit-btn {
+  width: 100%;
+  padding: 17px 25px;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  border: none;
+  border-radius: 4px;
+
+  color: #020408;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,212,255,0.25);
+}
+
+.contact-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   CONTACT FORM - MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+  .contact-form-section {
+    padding: 60px 20px 80px;
+  }
+
+  .contact-form-container {
+    padding: 35px 25px;
+  }
+
+  .contact-form-intro {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 14px 15px;
+    font-size: 14px;
+  }
+
+  .contact-submit-btn {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .contact-form-container {
+    padding: 30px 18px;
+  }
+
+  .contact-form-container h2 {
+    font-size: 28px;
+  }
+
+}
+
+
+/* ============================================================
    GDPR SECTION
    ============================================================ */
 .gdpr-content {
@@ -1585,4 +1787,33 @@ body {
   .welcome-section, .tech-grid-section, .services-section { padding-left: 20px; padding-right: 20px; }
   .project-section, .pricing-section, .pricing-section-2,
   .resume-section, .contact-us, .gdpr-content { padding-left: 20px; padding-right: 20px; }
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-privacy {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #b8cadb;
+  margin-bottom: 20px;
+}
+
+.form-privacy a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Cloudflare Turnstile */
+
+.turnstile-container {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+  min-height: 65px;
 }
